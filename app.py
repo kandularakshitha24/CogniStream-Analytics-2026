@@ -29,101 +29,169 @@ st.set_page_config(
 # CUSTOM STYLING
 # ==================================================
 
+
+
+
 st.markdown("""
 <style>
-.stApp {
-    background-color: #101827;
-    color: #F8FAFC;
+
+/* ===== GLOBAL THEME ===== */
+.stApp,
+[data-testid="stAppViewContainer"] {
+    background: #0B1120 !important;
+    color: #E5E7EB !important;
 }
-.stApp p, .stApp label, .stApp li, .stApp span,
-.stApp .stMarkdown {
-    color: #F8FAFC;
+
+[data-testid="stMain"] {
+    background: #0B1120 !important;
 }
-h1, h2, h3, h4, h5, h6 {
-    color: #FFFFFF !important;
+
+[data-testid="stHeader"] {
+    background: #0B1120 !important;
 }
+
+/* ===== ALL TEXT ===== */
+.stApp h1,
+.stApp h2,
+.stApp h3,
+.stApp h4,
+.stApp p,
+.stApp label,
+.stApp span,
+.stApp li,
+.stApp strong {
+    color: #E5E7EB;
+}
+
+/* ===== SIDEBAR ===== */
 [data-testid="stSidebar"] {
-    background-color: #243247;
+    background: #111827 !important;
 }
+
 [data-testid="stSidebar"] * {
-    color: #FFFFFF !important;
+    color: #E5E7EB !important;
 }
+
+/* ===== METRIC CARDS ===== */
 [data-testid="stMetric"] {
-    background-color: #1E293B;
-    padding: 18px;
-    border-radius: 12px;
-    border: 1px solid #334155;
+    background: #172033 !important;
+    border: 1px solid #334155 !important;
+    border-radius: 12px !important;
+    padding: 16px !important;
 }
+
 [data-testid="stMetricLabel"] {
-    color: #CBD5E1 !important;
+    color: #94A3B8 !important;
 }
+
 [data-testid="stMetricValue"] {
     color: #FFFFFF !important;
 }
+
 [data-testid="stMetricDelta"] {
-    color: #E2E8F0 !important;
+    color: #4ADE80 !important;
 }
-[data-testid="stAlert"] {
-    background-color: #1E293B !important;
-    border: 1px solid #475569 !important;
-    border-radius: 10px;
-}
-[data-testid="stAlert"] p,
-[data-testid="stAlert"] div,
-[data-testid="stAlert"] span {
-    color: #FFFFFF !important;
-}
+
+/* ===== EXPANDER CARDS ===== */
 [data-testid="stExpander"] {
-    background-color: #1E293B;
-    border: 1px solid #334155;
-    border-radius: 10px;
+    background: #172033 !important;
+    border: 1px solid #334155 !important;
+    border-radius: 12px !important;
 }
-[data-testid="stExpander"] summary,
-[data-testid="stExpander"] summary span,
+
+[data-testid="stExpander"] details,
+[data-testid="stExpander"] summary {
+    background: #172033 !important;
+}
+
 [data-testid="stExpander"] summary p {
     color: #FFFFFF !important;
 }
-[data-testid="stExpander"] [data-testid="stMarkdownContainer"] p {
-    color: #F8FAFC !important;
+
+/* ===== DATA TABLES ===== */
+[data-testid="stDataFrame"],
+[data-testid="stDataEditor"] {
+    background: #172033 !important;
 }
-.stButton button {
-    background-color: #334155;
+
+/* ===== INPUTS ===== */
+[data-baseweb="select"] > div,
+[data-baseweb="input"] > div,
+[data-baseweb="textarea"] {
+    background: #1E293B !important;
+    border-color: #475569 !important;
     color: #FFFFFF !important;
-    border: 1px solid #64748B;
+}
+
+[data-baseweb="select"] *,
+[data-baseweb="input"] input,
+[data-baseweb="textarea"] textarea {
+    color: #FFFFFF !important;
+}
+
+/* ===== BUTTONS ===== */
+.stButton button {
+    background: #2563EB !important;
+    color: #FFFFFF !important;
+    border: none !important;
+    border-radius: 8px !important;
+}
+
+/* ===== ALERTS ===== */
+[data-testid="stAlert"] {
+    background: #172033 !important;
+    border: 1px solid #334155 !important;
+    color: #E5E7EB !important;
+}
+
+/* ===== PRIORITY BADGES ===== */
+.priority-badge {
+    display: inline-block;
+    padding: 8px 14px;
+    border-radius: 8px;
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+.priority-high {
+    background: #7F1D1D !important;
+    color: #FEE2E2 !important;
+}
+
+.priority-medium {
+    background: #78350F !important;
+    color: #FEF3C7 !important;
+}
+
+.priority-low {
+    background: #14532D !important;
+    color: #DCFCE7 !important;
+}
+
+/* ===== RECOMMENDED ACTION ===== */
+.recommended-action {
+    background: #1E3A5F !important;
+    color: #DBEAFE !important;
+    border-left: 4px solid #60A5FA;
+    padding: 14px;
     border-radius: 8px;
 }
-.stButton button:hover {
-    background-color: #475569;
-    color: #FFFFFF !important;
-}
-.stSelectbox label {
-    color: #FFFFFF !important;
-}
-[data-baseweb="select"] {
-    background-color: #1E293B !important;
-}
-[data-baseweb="select"] * {
-    color: #FFFFFF !important;
-}
-.stTextInput input, .stNumberInput input,
-.stTextArea textarea {
-    background-color: #1E293B !important;
-    color: #FFFFFF !important;
-}
-[data-testid="stDataFrame"], [data-testid="stTable"] {
-    background-color: #1E293B;
-}
-.stCaption, [data-testid="stCaptionContainer"] {
-    color: #CBD5E1 !important;
-}
+
+/* ===== DIVIDERS ===== */
 hr {
-    border-color: #334155;
+    border-color: #334155 !important;
 }
-a {
-    color: #7DD3FC !important;
+
+/* ===== LINKS ===== */
+.stApp a {
+    color: #60A5FA !important;
 }
+
 </style>
 """, unsafe_allow_html=True)
+
+
+
 
 
 # ==================================================
@@ -1141,6 +1209,8 @@ elif page == "AI Recommendations":
         st.markdown("---")
         st.subheader(f"Recommendations for {selected_developer}")
 
+        
+       
         if selected_recommendations:
             for index, item in enumerate(
                 selected_recommendations, start=1
@@ -1149,22 +1219,38 @@ elif page == "AI Recommendations":
                     f"{index}. {item['category']} — {item['priority']} Priority",
                     expanded=True
                 ):
-                    if item["priority"] == "High":
-                        st.error(f"Priority: {item['priority']}")
-                    elif item["priority"] == "Medium":
-                        st.warning(f"Priority: {item['priority']}")
-                    else:
-                        st.success(f"Priority: {item['priority']}")
+
+                    priority_class = f"priority-{item['priority'].lower()}"
+
+                    st.markdown(
+                        f"""
+                        <div class="priority-badge {priority_class}">
+                            Priority: {item['priority']}
+                        </div>
+                        """,
+                        unsafe_allow_html=True
+                    )
 
                     st.write("**Observation**")
                     st.write(item["observation"])
+
                     st.write("**Recommended Action**")
-                    st.info(item["recommendation"])
+
+                    st.markdown(
+                        f"""
+                        <div class="recommended-action">
+                            {item['recommendation']}
+                        </div>
+                        """,
+                        unsafe_allow_html=True
+                    )
+
         else:
             st.info("No recommendations available for this developer.")
 
         st.markdown("---")
         st.subheader("Team Recommendation Summary")
+
 
         team_summary_rows = []
 
